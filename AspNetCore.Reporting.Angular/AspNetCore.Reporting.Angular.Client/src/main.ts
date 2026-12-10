@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from "@angular/core";
 import { AppComponent } from './app/app.component';
 import { ReportListComponent } from './app/report-list/report.list.component';
 import { ReportViewerComponent } from './app/reportviewer/report-viewer';
@@ -18,7 +19,7 @@ function getBaseUrl() {
 
 bootstrapApplication(AppComponent, {
     providers: [
-        { provide: 'BASE_URL', useFactory: getBaseUrl, deps: [] },
+        provideZoneChangeDetection(),{ provide: 'BASE_URL', useFactory: getBaseUrl, deps: [] },
         { provide: HTTP_INTERCEPTORS, useClass: AuthorizeInterceptor, multi: true },
         provideHttpClient(withInterceptorsFromDi()),
         provideRouter([

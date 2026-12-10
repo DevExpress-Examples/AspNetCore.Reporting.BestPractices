@@ -13,7 +13,7 @@
         var designer = args.designerModel;
         SetupJwt('you can pass bearer here', "@GetAntiXsrfRequestToken()");
         $(window).on('beforeunload', function(e) {
-            if(designer.isDirty()) {
+            if(designer.isDirty) {
                 designer.navigateByReports.closeAll().done(function() {
                     return;
                 });
